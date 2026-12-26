@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fogão Azul: cardápio com pedido pelo WhatsApp (demonstração)</title>
+<meta name="description" content="Página de demonstração para restaurante, marmitaria ou confeitaria: cardápio, encomendas e pedido pelo WhatsApp.">
+<meta property="og:title" content="Fogão Azul (página de demonstração)">
+<meta property="og:description" content="Cardápio, encomendas e pedido pronto no WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://kellyr5.github.io/modelo-cardapio/">
+<meta property="og:image" content="https://kellyr5.github.io/modelo-cardapio/previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kellyr5.github.io/modelo-cardapio/">
+<meta name="theme-color" content="#1D3E8A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%231D3E8A' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23F5B52E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Paytone+One&display=swap">
+<style>
+:root {
+  --azul: #1D3E8A;
+  --noite: #12285C;
+  --gelo: #E8EEFA;
+  --linha: #C3D0EB;
+  --gema: #F5B52E;
+  --suave: #4A5C8C;
+  --titulo: "Paytone One", "Arial Black", Arial, sans-serif;
+  --texto: "Nunito Sans", Verdana, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 400 1.0625rem/1.55 var(--texto); color: var(--noite); background: #fff; }
+h1, h2, h3, p, fieldset, dl, dd { margin: 0; padding: 0; }
+h1, h2 { font-family: var(--titulo); font-weight: 400; line-height: 1.06; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 4.9vw, 4.1rem); }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
+h3 { font-size: 1.12rem; line-height: 1.3; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gema); outline-offset: 3px; }
+main :focus-visible { outline-color: var(--azul); }
+.largura { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: 1rem; z-index: 9; background: #fff; color: var(--noite); padding: .8rem 1rem; }
+.aviso { background: var(--noite); color: #fff; text-align: center; font-size: .9rem; padding: .5rem 1rem; }
+.botao { display: inline-block; border: 0; border-radius: 10px; background: var(--azul); color: #fff; font: 700 1.08rem/1.2 var(--texto); padding: 1.05rem 1.6rem; text-decoration: none; cursor: pointer; }
+.botao:hover { background: var(--noite); }
+
+/* Abertura: azul de um lado, toalha xadrez do outro */
+.abertura { background: var(--azul); color: #fff; display: grid; grid-template-columns: 1.12fr .88fr; }
+.fala { padding: 1.2rem 3rem 3.5rem max(1.25rem, calc((100vw - 1120px) / 2)); }
+.topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 3.6rem; }
+.marca { font: 400 1.5rem/1 var(--titulo); text-decoration: none; }
+.topo nav { display: flex; gap: 1.4rem; }
+.topo nav a { text-decoration: none; padding-block: .6rem; }
+.topo nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.hoje { margin-top: 1.5rem; font-size: 1.2rem; max-width: 40ch; }
+.hoje b { color: var(--gema); }
+.fala .botao { margin-top: 1.9rem; background: var(--gema); color: var(--noite); }
+.fala .botao:hover { background: #FFCB5C; }
+.horas { margin-top: 1.2rem; }
+.toalha { display: grid; place-items: center; padding: 2rem; min-height: 560px;
+  background-color: #fff;
+  background-image: linear-gradient(rgb(29 62 138 / .34) 50%, transparent 50%), linear-gradient(90deg, rgb(29 62 138 / .34) 50%, transparent 50%);
+  background-size: 64px 64px; }
+.toalha svg { width: min(100%, 440px); display: block; }
+
+/* Cardápio */
+.pagina { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 4rem; padding-block: 4.5rem; align-items: start; }
+.grupo + .grupo { margin-top: 3.4rem; }
+.grupo > p { margin-top: .5rem; max-width: 58ch; color: var(--suave); }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .2rem 1.3rem; align-items: center; padding-block: 1rem; border-bottom: 1px solid var(--linha); }
+.item p { color: var(--suave); font-size: .98rem; }
+.preco { font-weight: 700; white-space: nowrap; }
+.passos { display: flex; align-items: center; }
+.passos button { width: 44px; height: 44px; border: 2px solid var(--azul); border-radius: 50%; background: #fff; color: var(--azul); font: 700 1.4rem/1 var(--texto); cursor: pointer; }
+.passos button:hover { background: var(--gelo); }
+.passos button[data-d="1"] { background: var(--azul); color: #fff; }
+.passos button:disabled { opacity: .3; cursor: default; }
+.passos output { min-width: 2.2rem; text-align: center; font-weight: 700; }
+.semana { display: grid; grid-template-columns: auto 1fr; gap: .55rem 1.4rem; margin-top: 1.3rem; }
+.semana dt { font-weight: 700; }
+.semana .dia { background: var(--gema); border-radius: 4px; padding-inline: .4rem; margin-inline: -.4rem; justify-self: start; }
+
+/* Pedido */
+.pedido { position: sticky; top: 1.2rem; background: var(--gelo); border-radius: 14px; padding: 1.7rem; }
+.pedido ul { list-style: none; margin: 1rem 0; padding: 0; }
+.pedido li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .3rem; }
+.vazio { margin-block: 1rem; color: var(--suave); }
+.total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--azul); padding-top: .8rem; margin-bottom: 1.3rem; font-weight: 700; }
+.total output { font: 400 1.9rem/1 var(--titulo); }
+.campo { display: block; font-weight: 700; margin-top: 1rem; }
+.campo input { display: block; width: 100%; min-height: 46px; margin-top: .35rem; padding: .65rem .8rem; font: inherit; font-weight: 400; color: inherit; background: #fff; border: 1.5px solid var(--azul); border-radius: 8px; }
+.campo small { display: block; font-weight: 400; color: var(--suave); font-size: .95rem; }
+.campo[hidden] { display: none; }
+fieldset { border: 0; min-width: 0; }
+legend { padding: 0; font-weight: 700; margin-bottom: .45rem; }
+.modo { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.modo label { position: relative; cursor: pointer; }
+.modo input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.modo span { display: block; text-align: center; padding: .65rem; border: 1.5px solid var(--azul); border-radius: 8px; background: #fff; }
+.modo input:checked + span { background: var(--azul); color: #fff; }
+.modo input:focus-visible + span { outline: 3px solid var(--azul); outline-offset: 2px; }
+.pedido .botao { width: 100%; margin-top: 1.4rem; }
+.erro { margin-top: .8rem; font-weight: 700; color: #A3230F; }
+.erro:empty { display: none; }
+
+.visita { background: var(--azul); color: #fff; padding-block: 4rem; }
+.visita .largura { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; }
+.visita dl { display: grid; grid-template-columns: auto 1fr; gap: .8rem 2rem; }
+.visita dt { font-weight: 700; }
+footer { padding-block: 2rem; font-size: .97rem; }
+
+dialog { border: 0; border-radius: 14px; padding: 1.7rem; width: min(460px, 100% - 2rem); color: var(--noite); }
+dialog::backdrop { background: rgb(18 40 92 / .75); }
+dialog h2 { font-size: 1.7rem; }
+.balao { white-space: pre-line; overflow-wrap: anywhere; background: #DDF5D3; color: #16261A; border-radius: 14px 14px 3px 14px; padding: 1rem 1.1rem; margin-block: 1.1rem; }
+dialog form { margin-top: 1.2rem; }
+
+.barra { display: none; }
+@media (max-width: 860px) {
+  .abertura, .pagina, .visita .largura { grid-template-columns: minmax(0, 1fr); }
+  .topo { margin-bottom: 1.6rem; }
+  .topo nav { display: none; }
+  .fala { padding: 1.1rem 1.25rem 2.2rem; }
+  .hoje { font-size: 1.1rem; }
+  .toalha { min-height: 0; padding: 1.4rem; background-size: 44px 44px; }
+  .toalha svg { width: min(74vw, 300px); }
+  .pagina { gap: 3rem; padding-block: 3rem; }
+  .item { grid-template-columns: minmax(0, 1fr) auto; }
+  .item .preco { grid-column: 1; }
+  .item .passos { grid-column: 2; grid-row: 1 / span 2; }
+  .pedido { position: static; padding: 1.4rem; }
+  .visita .largura { gap: 1.6rem; }
+  footer { padding-bottom: 6.5rem; }
+  .barra { display: block; position: fixed; inset: auto 0 0; z-index: 5; background: #fff; border-top: 1px solid var(--linha); padding: .6rem 1.25rem calc(.6rem + env(safe-area-inset-bottom)); }
+  .barra[hidden] { display: none; }
+  .barra .botao { display: flex; justify-content: space-between; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="pular" href="#cardapio">Ir para o cardápio</a>
+<p class="aviso">Página de demonstração. O restaurante, os pratos e os preços são fictícios.</p>
+
+<header class="abertura">
+  <div class="fala">
+    <div class="topo">
+      <a class="marca" href="#">Fogão Azul</a>
+      <nav aria-label="Seções"><a href="#cardapio">Cardápio</a><a href="#encomendas">Encomendas</a><a href="#visita">Onde fica</a></nav>
+    </div>
+    <h1>Comida de panela, pedida em um minuto</h1>
+    <p class="hoje" id="hoje"></p>
+    <a class="botao" href="#cardapio">Montar meu pedido</a>
+    <p class="horas">Segunda a sábado, das 11h às 14h30.</p>
+  </div>
+  <div class="toalha">
+    <svg viewBox="0 0 440 440" role="img" aria-label="Prato esmaltado visto de cima, com arroz, feijão, couve, ovo frito e linguiça">
+      <circle cx="226" cy="230" r="203" fill="#12285C" opacity=".22"/>
+      <circle cx="220" cy="220" r="203" fill="#1D3E8A"/>
+      <circle cx="220" cy="220" r="193" fill="#fff"/>
+      <circle cx="220" cy="220" r="150" fill="#EEF2FB"/>
+      <circle cx="220" cy="220" r="143" fill="#fff"/>
+      <path d="M92 196 C96 128 150 92 214 92 C226 132 222 178 206 214 C168 232 120 226 92 196Z" fill="#FBF6E6"/>
+      <g fill="#E8DFC2" id="arroz"></g>
+      <path d="M206 214 C222 178 226 132 214 92 C284 88 338 130 346 192 C314 224 256 232 206 214Z" fill="#5B2A1A"/>
+      <g fill="#7E4029"><ellipse cx="250" cy="128" rx="14" ry="9" transform="rotate(20 250 128)"/><ellipse cx="288" cy="146" rx="14" ry="9" transform="rotate(-25 288 146)"/><ellipse cx="244" cy="168" rx="14" ry="9" transform="rotate(-10 244 168)"/><ellipse cx="312" cy="180" rx="14" ry="9" transform="rotate(35 312 180)"/><ellipse cx="278" cy="192" rx="14" ry="9"/><ellipse cx="238" cy="202" rx="12" ry="8" transform="rotate(15 238 202)"/></g>
+      <path d="M92 196 C120 226 168 232 206 214 C214 262 200 314 168 350 C112 330 78 268 92 196Z" fill="#2E7D3A"/>
+      <g fill="none" stroke="#69AE5B" stroke-width="5" stroke-linecap="round"><path d="M106 234 Q140 252 190 238"/><path d="M106 262 Q146 276 194 258"/><path d="M118 290 Q150 300 190 284"/><path d="M136 316 Q158 322 180 308"/></g>
+      <path d="M206 214 C256 232 314 224 346 192 C360 268 306 346 232 354 C208 358 186 356 168 350 C200 314 214 262 206 214Z" fill="#F6E3B4"/>
+      <g stroke-linecap="round" fill="none"><path d="M214 326 Q250 330 280 304" stroke="#8E2F1B" stroke-width="25"/><path d="M218 321 Q248 324 273 302" stroke="#C4553A" stroke-width="7"/><path d="M226 317 L234 336 M246 314 L255 331 M263 304 L274 319" stroke="#5E1C10" stroke-width="3.5"/></g>
+      <path d="M228 262 C222 232 256 218 280 226 C306 214 338 232 330 260 C334 286 304 296 284 288 C258 298 232 288 228 262Z" fill="#fff" stroke="#E9E2CF" stroke-width="3"/>
+      <circle cx="280" cy="257" r="21" fill="#F5B52E"/><path d="M267 252 Q271 243 280 242" fill="none" stroke="#FFE3A1" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</header>
+
+<main class="largura pagina" id="cardapio">
+  <div id="menu"></div>
+  <form class="pedido" id="pedido" novalidate>
+    <h2>Seu pedido</h2>
+    <p class="vazio" id="vazio">Toque no + ao lado do prato para começar.</p>
+    <ul id="linhas"></ul>
+    <p class="total"><span>Total</span><output id="total">R$ 0</output></p>
+    <fieldset><legend>Como você quer receber?</legend><div class="modo">
+      <label><input type="radio" name="modo" value="Vou buscar" checked><span>Vou buscar</span></label>
+      <label><input type="radio" name="modo" value="Entrega"><span>Entrega</span></label>
+    </div></fieldset>
+    <label class="campo" id="campo-endereco" hidden>Endereço<small>A taxa é combinada pelo WhatsApp.</small><input name="endereco" autocomplete="street-address" maxlength="120"></label>
+    <label class="campo" id="campo-data" hidden>Para que dia é a encomenda?<small>Precisamos de 2 dias para preparar.</small><input name="data" type="date"></label>
+    <label class="campo">Observação<small>Troca de carne, sem cebola, sabor do bolo.</small><input name="obs" maxlength="140"></label>
+    <label class="campo">Seu nome<input name="nome" autocomplete="given-name" maxlength="40"></label>
+    <button class="botao" type="submit">Enviar pelo WhatsApp</button>
+    <p class="erro" id="erro" role="alert"></p>
+  </form>
+</main>
+
+<section class="visita" id="visita"><div class="largura">
+  <h2>Prefere comer aqui?</h2>
+  <dl>
+    <dt>Endereço</dt><dd>Rua de Exemplo, 100, Centro. Na página real, aqui entra o mapa.</dd>
+    <dt>Horário</dt><dd>Segunda a sábado, das 11h às 14h30.</dd>
+    <dt>Pagamento</dt><dd>Pix, dinheiro ou cartão.</dd>
+  </dl>
+</div></section>
+
+<footer class="largura"><p>Página de demonstração criada por <a href="https://github.com/kellyr5">Kelly</a>. Nenhum pedido é feito aqui.</p></footer>
+
+<div class="barra" id="barra" hidden><a class="botao" href="#pedido"><span id="barra-itens"></span><span id="barra-total"></span></a></div>
+
+<dialog id="mensagem" aria-labelledby="titulo-mensagem">
+  <h2 id="titulo-mensagem">É assim que o pedido chega</h2>
+  <p class="balao" id="balao"></p>
+  <p>Na página real, “Enviar pelo WhatsApp” abre a conversa do restaurante com esta mensagem pronta.</p>
+  <form method="dialog"><button class="botao">Voltar ao cardápio</button></form>
+</dialog>
+
+<script>
+// Para usar de verdade: coloque o WhatsApp do restaurante, só números, com 55 e DDD.
+const WHATSAPP = "";
+
+// Prato do dia, de domingo (fechado) a sábado.
+const SEMANA = [null, "Virado à mineira", "Bife acebolado", "Feijoada", "Frango com quiabo", "Peixe frito", "Costelinha com canjiquinha"];
+const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+
+// Pratos e preços ficam só aqui.
+const MENU = [
+  { id: "marmitas", titulo: "Marmita do dia", texto: "Com arroz, feijão, couve, farofa e o prato do dia. Quer trocar a carne? Escreva na observação.", itens: [
+    { nome: "Marmita pequena", texto: "Para uma fome tranquila", preco: 18 },
+    { nome: "Marmita média", texto: "A mais comum no almoço", preco: 22 },
+    { nome: "Marmita grande", texto: "Dá para dividir", preco: 27 } ] },
+  { id: "extras", titulo: "Para acompanhar", itens: [
+    { nome: "Ovo frito", texto: "Uma unidade", preco: 3 },
+    { nome: "Porção de torresmo", texto: "200 gramas", preco: 20 },
+    { nome: "Suco natural", texto: "Laranja ou maracujá, 300 ml", preco: 8 },
+    { nome: "Refrigerante em lata", texto: "350 ml", preco: 6 } ] },
+  { id: "encomendas", titulo: "Bolos e salgados por encomenda", texto: "Peça com 2 dias de antecedência.", itens: [
+    { nome: "Bolo simples", texto: "Fubá, cenoura ou laranja, serve 10 pessoas", preco: 35, encomenda: true },
+    { nome: "Bolo recheado", texto: "1 quilo, um recheio à escolha", preco: 75, encomenda: true },
+    { nome: "Cento de salgados", texto: "Coxinha, bolinha de queijo e quibe", preco: 80, encomenda: true } ] }
+];
+
+const $ = id => document.getElementById(id);
+const form = $("pedido");
+const itens = MENU.flatMap(g => g.itens);
+itens.forEach((x, i) => { x.i = i; x.qtd = 0; });
+const reais = v => `R$ ${v}`;
+const maiuscula = t => t[0].toUpperCase() + t.slice(1);
+
+// Prato de hoje, ou o de segunda quando é domingo.
+const agora = new Date(), hoje = agora.getDay(), dia = hoje || 1;
+$("hoje").innerHTML = `${hoje ? "Hoje" : "Amanhã"} tem <b>${SEMANA[dia]}</b>. Escolha aqui, e o pedido chega pronto no nosso WhatsApp.`;
+
+$("menu").innerHTML = MENU.map(g => `<section class="grupo" id="${g.id}"><h2>${g.titulo}</h2>${g.texto ? `<p>${g.texto}</p>` : ""}${
+  g.itens.map(x => `<div class="item"><div><h3>${x.nome}</h3><p>${x.texto}</p></div><span class="preco">${reais(x.preco)}</span>
+    <div class="passos"><button type="button" data-i="${x.i}" data-d="-1" aria-label="Tirar ${x.nome}" disabled>−</button><output id="q${x.i}" aria-label="Quantidade de ${x.nome}">0</output><button type="button" data-i="${x.i}" data-d="1" aria-label="Colocar ${x.nome}">+</button></div></div>`).join("")
+  }</section>`).join("") + `<section class="grupo"><h2>Pratos da semana</h2><dl class="semana">${
+  SEMANA.map((p, i) => p && `<dt${i === dia ? ' class="dia"' : ""}>${maiuscula(DIAS[i])}</dt><dd>${p}</dd>`).filter(Boolean).join("")}</dl></section>`;
+
+// Arroz do desenho: grãos espalhados sempre do mesmo jeito.
+$("arroz").innerHTML = [[122,176],[142,150],[164,128],[190,112],[200,142],[176,152],[154,176],[130,200],[164,202],[190,178],[206,170],[182,206],[146,214],[112,192],[188,130]]
+  .map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="3.4" transform="rotate(${i * 47 % 180} ${x} ${y})"/>`).join("");
+
+// Primeira data possível para encomenda: daqui a 2 dias, sem cair no domingo.
+const minima = new Date(agora);
+minima.setDate(minima.getDate() + 2);
+if (!minima.getDay()) minima.setDate(minima.getDate() + 1);
+form.data.min = [minima.getFullYear(), minima.getMonth() + 1, minima.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+
+const escolhidos = () => itens.filter(x => x.qtd);
+const soma = () => itens.reduce((t, x) => t + x.qtd * x.preco, 0);
+let pedidoVisivel = false;
+
+function mostrar() {
+  const lista = escolhidos(), n = lista.reduce((t, x) => t + x.qtd, 0);
+  $("vazio").hidden = n > 0;
+  $("linhas").innerHTML = lista.map(x => `<li><span>${x.qtd} × ${x.nome}</span><b>${reais(x.qtd * x.preco)}</b></li>`).join("");
+  $("total").textContent = $("barra-total").textContent = reais(soma());
+  $("barra-itens").textContent = `Ver pedido, ${n} ${n === 1 ? "item" : "itens"}`;
+  $("campo-data").hidden = !lista.some(x => x.encomenda);
+  $("campo-endereco").hidden = form.modo.value !== "Entrega";
+  $("barra").hidden = pedidoVisivel || !n;
+}
+
+$("menu").addEventListener("click", ev => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  const x = itens[b.dataset.i];
+  x.qtd = Math.min(50, Math.max(0, x.qtd + Number(b.dataset.d)));
+  $("q" + x.i).textContent = x.qtd;
+  b.parentNode.querySelector('[data-d="-1"]').disabled = !x.qtd;
+  $("erro").textContent = "";
+  mostrar();
+});
+form.addEventListener("change", () => { $("erro").textContent = ""; mostrar(); });
+
+form.addEventListener("submit", ev => {
+  ev.preventDefault();
+  $("erro").textContent = "";
+  const lista = escolhidos(), temEncomenda = lista.some(x => x.encomenda), entrega = form.modo.value === "Entrega";
+  const nome = form.nome.value.trim(), obs = form.obs.value.trim(), endereco = form.endereco.value.trim(), data = form.data.value;
+  const falta = (texto, campo) => { $("erro").textContent = texto; campo?.focus(); };
+  if (!lista.length) return falta("Escolha pelo menos um item do cardápio.");
+  if (entrega && !endereco) return falta("Escreva o endereço da entrega.", form.endereco);
+  if (temEncomenda && !data) return falta("Escolha o dia da encomenda.", form.data);
+  if (temEncomenda && data < form.data.min) return falta("A encomenda precisa de pelo menos 2 dias.", form.data);
+  if (temEncomenda && !new Date(data + "T12:00").getDay()) return falta("Não abrimos no domingo. Escolha outro dia.", form.data);
+  const texto = [
+    `Oi!${nome ? ` Aqui é ${nome}.` : ""} Quero pedir:`, "",
+    ...lista.map(x => `• ${x.qtd} × ${x.nome} (${reais(x.qtd * x.preco)})`), "",
+    `Total: ${reais(soma())}${entrega ? ", mais a entrega" : ""}`,
+    entrega ? `Entregar em: ${endereco}` : "Vou buscar",
+    temEncomenda && `Encomenda para ${data.split("-").reverse().join("/")}`,
+    !!obs && `Observação: ${obs}`
+  ].filter(l => l !== false).join("\n").trim();
+  if (WHATSAPP) {
+    location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+    return;
+  }
+  $("balao").textContent = texto;
+  $("mensagem").showModal();
+});
+
+new IntersectionObserver(([i]) => { pedidoVisivel = i.isIntersecting; mostrar(); }).observe(form);
+mostrar();
+</script>
+</body>
+</html>
